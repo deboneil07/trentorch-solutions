@@ -1,3 +1,9 @@
-import math as m
 def count_square_loop(n: int) -> int:
-    return m.isqrt(n)
+    lo, hi = 0, n
+    while lo < hi:
+        mid = (lo+ hi + 1) // 2
+        if mid * mid <= n:
+            lo = mid
+        else:
+            hi = mid - 1
+    return lo
